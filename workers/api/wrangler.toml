@@ -1,0 +1,21 @@
+name = "feedback-api"
+main = "index.ts"
+compatibility_date = "2024-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "feedback-db"
+database_id = "a03604b0-2ad8-480d-b02f-3fe8e3510015"
+
+[ai]
+binding = "AI"
+
+# Optional: KV for caching
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "YOUR_KV_ID_HERE"
+
+# Optional: Environment variables for webhooks
+# [vars]
+# SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+# DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/YOUR/WEBHOOK/URL"

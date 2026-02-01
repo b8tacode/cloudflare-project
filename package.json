@@ -1,0 +1,28 @@
+{
+  "name": "feedback-aggregation-tool",
+  "version": "1.0.0",
+  "description": "Customer feedback aggregation and AI analysis tool on Cloudflare Workers",
+  "private": true,
+  "workspaces": [
+    "workers/*",
+    "dashboard"
+  ],
+  "scripts": {
+    "dev:api": "wrangler dev workers/api/index.ts",
+    "dev:digest": "wrangler dev workers/digest/index.ts",
+    "dev:dashboard": "cd dashboard && npm run dev",
+    "build": "npm run build --workspaces",
+    "deploy:api": "wrangler deploy --config workers/api/wrangler.toml",
+    "deploy:digest": "wrangler deploy --config workers/digest/wrangler.toml",
+    "deploy:dashboard": "cd dashboard && npm run build && wrangler pages deploy dist",
+    "deploy": "npm run deploy:api && npm run deploy:digest && npm run deploy:dashboard",
+    "db:create": "wrangler d1 create feedback-db",
+    "db:migrate": "wrangler d1 execute feedback-db --file=schema/schema.sql",
+    "db:query": "wrangler d1 execute feedback-db --command"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.95.0"
+  }
+}

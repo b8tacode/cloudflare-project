@@ -1,0 +1,3 @@
+# Main configuration file - individual workers have their own wrangler.toml
+# This file is for reference only
+# Use workers/api/wrangler.toml and workers/digest/wrangler.toml for deployment
